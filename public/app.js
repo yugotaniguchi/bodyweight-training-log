@@ -994,9 +994,9 @@ function guideModal(s) {
   // A native <dialog>: render() opens it with showModal() while
   // guideFor is set; the platform supplies the top layer, the focus
   // trap and Esc-to-close, and the close event clears guideFor.
-  // The video link searches YouTube for the displayed exercise name
-  // plus 筋トレ, in a new tab.
-  const videoUrl = "https://www.youtube.com/results?search_query=" + encodeURIComponent(`${ex.variation || ex.name} 筋トレ`);
+  // The video link opens a Google video search for the displayed
+  // exercise name plus 筋トレ, in a new tab.
+  const videoUrl = "https://www.google.com/search?tbm=vid&q=" + encodeURIComponent(`${ex.variation || ex.name} 筋トレ`);
   return `<dialog class="guide-window" id="guideDialog">
     <div class="guide-head"><h3>${esc(ex.variation || ex.name)}</h3><button class="guide-close" type="button" id="guideClose" aria-label="${esc(t("guideClose"))}">×</button></div>
     <h4>${esc(t("guideStepsH"))}</h4>
