@@ -307,6 +307,7 @@ dialog.guide-window::backdrop{background:rgba(0,0,0,.55)}
 .guide-window h4{font-size:0.875rem;color:var(--sub);margin:14px 0 4px}
 .guide-steps{margin:0;padding-inline-start:22px;line-height:1.6}
 .guide-focus{margin:0;line-height:1.6}
+.guide-video{display:inline-block;margin-top:14px;padding:8px 14px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);text-decoration:none;font-size:0.875rem}
 .menu-def-nav{margin-top:20px;text-align:center}
 .menu-def-text{width:100%;font-family:ui-monospace,Menlo,monospace;font-size:0.78125rem;line-height:1.5}
 /* Report: summary graphs and the day pager (one day at a time,

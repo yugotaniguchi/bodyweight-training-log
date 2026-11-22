@@ -645,7 +645,9 @@ bite. Do not re-add explanatory footer prose.
     the × button). Inside: the exercise name, a `手順` heading
     and the numbered steps, then a `意識する部位` heading and the focus
     text — both from the catalog's per-exercise guide data (`steps` /
-    `focus`), so they follow the user's own menu definition.
+    `focus`), so they follow the user's own menu definition. Below
+    the focus text, a `動画を調べる` link opens a YouTube search for
+    `<displayed exercise name> 筋トレ` in a new tab.
   - Right: the **total target** (target reps × sets, or total seconds)
     as a **36px Barlow Condensed numeral** in `--text` — the same
     bright colour as the card's other numerals; under it the label

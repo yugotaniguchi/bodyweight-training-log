@@ -98,7 +98,7 @@ const STR = {
     menuDefSaveBtn: "保存", menuDefExportBtn: "エクスポート", menuDefImportBtn: "インポート", menuDefResetBtn: "初期値に戻す",
     menuDefResetArmBtn: "本当に初期値に戻す", menuDefSaved: "保存しました",
     menuDefBtn: "メニュー編集",
-    guideStepsH: "手順", guideFocusH: "意識する部位", guideClose: "閉じる", guideBtnLabel: "解説",
+    guideStepsH: "手順", guideFocusH: "意識する部位", guideClose: "閉じる", guideBtnLabel: "解説", guideVideo: "動画を調べる",
     importConfirmText: "「{name}」で現在のデータをすべて置き換えます。元に戻せません。",
     importExec: "インポートする", cancelBtn: "キャンセル",
     fileFormatError: "ファイルの形式が正しくありません",
@@ -195,7 +195,7 @@ const STR = {
     menuDefSaveBtn: "Save", menuDefExportBtn: "Export", menuDefImportBtn: "Import", menuDefResetBtn: "Reset to defaults",
     menuDefResetArmBtn: "Tap again to reset", menuDefSaved: "Saved",
     menuDefBtn: "Edit menu",
-    guideStepsH: "Steps", guideFocusH: "Focus on", guideClose: "Close", guideBtnLabel: "How to",
+    guideStepsH: "Steps", guideFocusH: "Focus on", guideClose: "Close", guideBtnLabel: "How to", guideVideo: "Search videos",
     importConfirmText: "Replace all current data with \"{name}\". This cannot be undone.",
     importExec: "Import", cancelBtn: "Cancel",
     fileFormatError: "The file format is not valid",
@@ -994,12 +994,16 @@ function guideModal(s) {
   // A native <dialog>: render() opens it with showModal() while
   // guideFor is set; the platform supplies the top layer, the focus
   // trap and Esc-to-close, and the close event clears guideFor.
+  // The video link searches YouTube for the displayed exercise name
+  // plus 筋トレ, in a new tab.
+  const videoUrl = "https://www.youtube.com/results?search_query=" + encodeURIComponent(`${ex.variation || ex.name} 筋トレ`);
   return `<dialog class="guide-window" id="guideDialog">
     <div class="guide-head"><h3>${esc(ex.variation || ex.name)}</h3><button class="guide-close" type="button" id="guideClose" aria-label="${esc(t("guideClose"))}">×</button></div>
     <h4>${esc(t("guideStepsH"))}</h4>
     <ol class="guide-steps">${g.steps.map((st) => `<li>${esc(st)}</li>`).join("")}</ol>
     <h4>${esc(t("guideFocusH"))}</h4>
     <p class="guide-focus">${esc(g.focus)}</p>
+    <a class="guide-video" href="${videoUrl}" target="_blank" rel="noopener">${esc(t("guideVideo"))}</a>
   </dialog>`;
 }
 function renderMenu() {
